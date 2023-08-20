@@ -1,4 +1,4 @@
-# 🏡 Welcome to Kermoo's Documentation
+# Introduction
 
 Hello, champions of clusters and sultans of systems! 🌟 Before you dive deep into the wonders of *Kermoo*, we've crafted this guide to ensure your journey is as smooth as a freshly brewed cup of coffee. ☕
 
