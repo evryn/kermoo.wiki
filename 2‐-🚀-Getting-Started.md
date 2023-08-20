@@ -12,14 +12,6 @@ Before diving in, ensure you've checked off these essentials:
 1. **Choose Your Installation**: Whether you're a Docker fan, like the flexibility of Docker Compose or Docker Swarm, use Kubernetes, lean towards Helm Chart, or prefer a binary – we've got you covered.
 2. **Launch Kermoo**: Start it with your chosen configuration.
 
-### Installation Options
-Kermoo offers multiple installation paths:
-- Docker 🐋
-- Docker Compose 📑
-- Helm Chart ⚓
-- Executable Binary 💽
-
-### Configuration Methods
 Configuring Kermoo is straightforward:
 - Default configuration path: `~/.kermoo/config.yaml`:
 ```bash
@@ -56,7 +48,7 @@ EOL
 
 More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
 
-## 📑 Docker Compose
+## 🐋 Docker Compose
 Orchestrate Kermoo with Docker Compose is simple as:
 
 Get sample definition files from [docs/examples/docker-compose](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-compose) or clone and get there:
@@ -95,7 +87,7 @@ docker stack deploy -c stack.yaml kermoo-stack
 
 More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
 
-## ☸️ Kubernetes Manifests
+## ☸️ Kubernetes: Kustomization
 Orchestrate Kubernetes is simple as:
 
 Get sample definition files from [docs/examples/kubernetes-manifests](https://github.com/evryn/kermoo/tree/main/docs/examples/kubernetes-manifests) or clone and get there:
@@ -103,16 +95,16 @@ Get sample definition files from [docs/examples/kubernetes-manifests](https://gi
 git clone https://github.com/evryn/kermoo
 cd kermoo/docs/examples/kubernetes-manifests
 ```
-Apply the manifests:
+Apply the manifests using Kustomization plugin:
 ```bash
-kubectl apply -f ./*.yaml
+kubectl apply -k .
 ```
 
 > Note: When you change the configuration, you need to redeploy the deployment since a config update doesn't trigger a redeployment.
 
 More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
 
-## ⚓ Helm Chart
+## ☸️ Kubernetes: Helm Chart
 Deploy Kermoo in your Kubernetes cluster with Helm. (Details to be added.)
 
 More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
