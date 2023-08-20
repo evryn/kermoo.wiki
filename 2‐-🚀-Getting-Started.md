@@ -9,7 +9,7 @@ Before diving in, ensure you've checked off these essentials:
 - 🍿 Snacks (because, why not?)
 
 ## 🧭 Quick Setup
-1. **Choose Your Installation**: Whether you're a Docker fan, like the flexibility of Docker Compose, lean towards Helm Chart, or prefer a binary – we've got you covered.
+1. **Choose Your Installation**: Whether you're a Docker fan, like the flexibility of Docker Compose or Docker Swarm, use Kubernetes, lean towards Helm Chart, or prefer a binary – we've got you covered.
 2. **Launch Kermoo**: Start it with your chosen configuration.
 
 ### Installation Options
@@ -58,22 +58,11 @@ More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuratio
 
 ## 📑 Docker Compose
 Orchestrate Kermoo with Docker Compose is simple as:
-```config.yaml
-# config.yaml
-process:
-  exit:
-    after: 2s
-    code: 5
-```
-```docker-compose.yml
-# docker-compose.yaml
-version: '3.7'
-services:
-  kermoo:
-    image: evryn/kermoo
-    command: start
-    volumes:
-      - "./config.yaml:~/.kermoo/config.yaml"
+
+Get sample definition files from [docs/examples/docker-compose](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-compose) or clone and get there:
+```bash
+git clone https://github.com/evryn/kermoo
+cd kermoo/docs/examples/docker-compose
 ```
 
 Then run:
@@ -83,6 +72,45 @@ docker compose up # or docker-compose for older versions
 
 More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
 
+## 🌊 Docker Swarm
+Orchestrate Kermoo Swarm with Docker Compose is simple as:
+
+Get sample definition files from [docs/examples/docker-swarm](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-swarm) or clone and get there:
+```bash
+git clone https://github.com/evryn/kermoo
+cd kermoo/docs/examples/docker-swarm
+```
+
+Add a new Docker configuration from the file above:
+```bash
+docker config create kermoo-config ./config.yaml
+```
+
+Then deploy the stack:
+```bash
+docker stack deploy -c stack.yaml kermoo-stack
+```
+
+> Note: When you change the configuration, you need to redeploy the stack. It won't take the changes automatically.
+
+More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
+
+## ☸️ Kubernetes Manifests
+Orchestrate Kubernetes is simple as:
+
+Get sample definition files from [docs/examples/kubernetes-manifests](https://github.com/evryn/kermoo/tree/main/docs/examples/kubernetes-manifests) or clone and get there:
+```bash
+git clone https://github.com/evryn/kermoo
+cd kermoo/docs/examples/kubernetes-manifests
+```
+Apply the manifests:
+```bash
+kubectl apply -f ./*.yaml
+```
+
+> Note: When you change the configuration, you need to redeploy the deployment since a config update doesn't trigger a redeployment.
+
+More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
 
 ## ⚓ Helm Chart
 Deploy Kermoo in your Kubernetes cluster with Helm. (Details to be added.)
