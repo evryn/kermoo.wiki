@@ -1,59 +1,118 @@
 # Getting Started with Kermoo
 
-Hello, intrepid explorer! 🌟 Ready to dive into the universe of Kermoo? This guide is your launchpad, ensuring a smooth lift-off as you embark on this exhilarating journey. Buckle up!
+Hello there! 🌟 Ready to explore Kermoo? This guide will help you get started smoothly and efficiently.
 
-## Prerequisites
-Before we boost, let's ensure you've got all the essentials in your astronaut kit:
-- A working environment or cluster (like your local machine, VM, Kubernetes, etc.)
-- Basic knowledge of YAML configurations
-- 🍿 Snacks (optional but highly recommended)
+## 🛠️ Prerequisites
+Before diving in, ensure you've checked off these essentials:
+- A compatible environment or cluster (e.g., local machine, VM, Kubernetes)
+- Familiarity with YAML configurations 📜
+- 🍿 Snacks (because, why not?)
 
-## Installation Options 📦
-Kermoo is versatile, just like you. Choose your mode of installation:
-- **Docker Image**: [Kermoo images](https://hub.docker.com/r/evryn/kermoo) is perfect for container aficionados:
+## 🧭 Quick Setup
+1. **Choose Your Installation**: Whether you're a Docker fan, like the flexibility of Docker Compose, lean towards Helm Chart, or prefer a binary – we've got you covered.
+2. **Launch Kermoo**: Start it with your chosen configuration.
+
+### Installation Options
+Kermoo offers multiple installation paths:
+- Docker 🐋
+- Docker Compose 📑
+- Helm Chart ⚓
+- Executable Binary 💽
+
+### Configuration Methods
+Configuring Kermoo is straightforward:
+- Default configuration path: `~/.kermoo/config.yaml`:
 ```bash
-
-
+kermoo start
 ```
-We also publish images on [GitHub Packages](https://github.com/evryn/kermoo/pkgs/container/kermoo) and 
-
-- **Helm Chart**: For the helm heroes out there.
-- **Downloadable Binaries**: Old school? We got you.
-
-## Quick Setup 🛠️
-1. **Choose Your Install**: Based on your preference, grab the Docker image, helm chart, or binary.
-2. **Deploy**: Run the necessary commands to deploy Kermoo.
-3. **Verify**: Ensure Kermoo's up and sending its delightful signals.
-
-## Configuration Basics 🧭
-Getting Kermoo to dance to your tune is a breeze. Tailor it using a simple YAML (or JSON) configuration.
-
-You may give it the YAML or JSON configuration file:
+- Specify a different configuration path:
+```bash
+kermoo start -f /path/to/config.yaml
 ```
-kermoo start -f /path/to/kermoo.yaml
-```
-
-You may pass it directly (stdin):
-```yaml
-kermoo start -f - <<EOL
-  # Your desired mischief YAML here!
+- Input configuration via [stdin](https://en.wikipedia.org/wiki/Standard_streams#Standard_input_(stdin)) (using `cat`, `echo`, etc.):
+```bash
+kermoo start -f - <<<EOL
+  # Your YAML/JSON here
 EOL
 ```
 
-Or have your config at your home `~/.kermoo/config.yaml`:
-```yaml
-kermoo start
+## 🐋 Docker
+Grab our official images from [DockerHub](https://hub.docker.com/r/evryn/kermoo), [GitHub Packages](https://github.com/evryn/kermoo/pkgs/container/kermoo), or [RedHat Quay.io](https://quay.io/repository/evryn/kermoo).
+
+Pull the image:
+```bash
+docker pull evryn/kermoo
 ```
 
-For the uncharted terrains, don't fret! The [Advanced Configuration](LINK_HERE) guide has your back.
+Run with a basic configuration:
+```bash
+docker run evryn/kermoo start -f - <<EOL
+  process:
+    exit:
+      after: 2s
+      code: 5
+EOL
+```
 
-## Test Drive 🚗
-Kick the tires, rev the engine! Initiate a simple test to see Kermoo in action. If you witness a controlled chaos – congrats, you've successfully harnessed the power of Kermoo!
+More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
 
-## Next Steps 🪜
-Feeling invigorated? There's more! Delve deeper into the cosmos of Kermoo:
+## 📑 Docker Compose
+Orchestrate Kermoo with Docker Compose is simple as:
+```config.yaml
+# config.yaml
+process:
+  exit:
+    after: 2s
+    code: 5
+```
+```docker-compose.yml
+# docker-compose.yaml
+version: '3.7'
+services:
+  kermoo:
+    image: evryn/kermoo
+    command: start
+    volumes:
+      - "./config.yaml:~/.kermoo/config.yaml"
+```
+
+Then run:
+```bash
+docker compose up # or docker-compose for older versions
+```
+
+More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
+
+
+## ⚓ Helm Chart
+Deploy Kermoo in your Kubernetes cluster with Helm. (Details to be added.)
+
+More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
+
+
+## 💽 Binary
+Grab a binary suitable for your OS from our [Releases](https://github.com/evryn/kermoo/releases). Here's a quick guide for Debian/Ubuntu:
+```bash
+wget [URL TO BINARY] -O /usr/bin/kermoo 
+chmod +x /usr/bin/kermoo
+```
+
+To run:
+```bash
+kermoo start -f - <<EOL
+  process:
+    exit:
+      after: 2s
+      code: 5
+EOL
+```
+
+More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
+
+## Next Steps 🚀
+All set up? Dive deeper with Kermoo:
 - [Advanced Configurations](LINK_HERE)
 - [Troubleshooting Guide](LINK_HERE)
 - [Community Contributions](LINK_HERE)
 
-Happy voyaging, and may your systems always shine bright amidst the chaos! 🌌
+Happy exploring, and may your systems run smoothly with Kermoo! 🚀
