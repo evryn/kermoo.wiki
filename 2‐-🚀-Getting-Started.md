@@ -23,7 +23,7 @@ kermoo start -f /path/to/config.yaml
 ```
 - Input configuration via [stdin](https://en.wikipedia.org/wiki/Standard_streams#Standard_input_(stdin)) (using `cat`, `echo`, etc.):
 ```bash
-kermoo start -f - <<<EOL
+kermoo start -f - <<EOL
   # Your YAML/JSON here
 EOL
 ```
@@ -105,7 +105,7 @@ kubectl apply -k .
 More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
 
 ## ☸️ Kubernetes: Helm Chart
-Deploy Kermoo in your Kubernetes cluster with Helm. (Details to be added.)
+Deploy Kermoo in your Kubernetes cluster with Helm. (TODO: Details to be added.)
 
 More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
 
