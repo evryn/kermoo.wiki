@@ -1,4 +1,10 @@
-## Config Structure
+Welcome to the advanced configuration page. We recommend the following steps to read and understand the configs:
+1. Take a look at [Usecase-based Configurations](LiNK_HERE) to learn the overall configuration structure.
+1. Read [Top-Level Config Structure](#top-level-config-structure) and [Fluent Formats](#fluent-formats) on this page.
+1. Take a look at [Complete YAML Reference](#complete-yaml-reference).
+1. Then take a look at detailed definition of [Objects](#objects) if needed.
+
+## Top-Level Config Structure
 
 The `Config` struct represents the overall configuration options available for simulating specific conditions in a system. It allows users to optionally control the execution of the main process, simulate CPU load, induce memory leaks, configure web servers, and establish plans to avoid repetitive failure configurations.
 
@@ -10,20 +16,6 @@ The `Config` struct represents the overall configuration options available for s
 | `webServers` | Array of web servers used to serve defined routes. Can be configured to fail at certain percentages over specific durations and intervals. | Array of [WebServer](#webserver) | \- | See [WebServer](#webserver) |
 | `plans` | Array of plans to avoid re-defining repetitive failure plans. Plans can be referred from webServer, route, cpuLoad, or memoryLeak. | Array of [Plan](#plan) | \- | See [Plan](#plan) |
 
-```yaml
-# main (top level) config content
-
-process:
-  # process specifications
-cpuLoad:
-  # cpuLoad specifications
-memoryLeak:
-  # memoryLeak specifications
-webServers:
-  # webServer specifications
-plans:
-  # plans specifications
-```
 
 ## Fluent Formats
 
@@ -59,6 +51,287 @@ FluentSize is used to easily describe digital sizes like memory capacities. You 
 | Ranged Size | A range between two sizes. | `100Mi to 1Gi` |
 | Array of Sizes | A set of sizes from which one can be picked. | `20Mi, 150K, 100, 1G` |
 
+
+## Complete YAML Reference
+Here is a YAML configuration that holds all of the possible configurations:
+```yaml
+#
+# The Process struct offers options for controlling the initial behavior of a process,
+# such as introducing a startup delay or simulating a sudden process termination.
+#
+process:
+  #
+  # Specifies the initial startup delay for the process.
+  # Duration examples: "1s", "500ms to 2s", or "1s, 2s500ms, 4s, 1m"
+  #
+  delay: 5s
+  #
+  # Configures the conditions for a simulated sudden process termination.
+  #
+  exit:
+    #
+    # Duration after which the process will be terminated.
+    # Duration examples: "1s", "500ms to 2s", or "1s, 2s500ms, 4s, 1m"
+    #
+    after: 4s to 10s
+    #
+    # The exit code of the process once the specified time is met.
+    # Code examples: 1, 20, 50
+    #
+    code: 20
+
+
+#
+# The WebServer struct describes a simulated web server's behavior, including its routes,
+# listening interface, and port, along with potential fault conditions.
+#
+webServers:
+- 
+  #
+  # Network interface for the server to listen on.
+  # Examples: "0.0.0.0", "127.0.0.1", etc.
+  #
+  interface: 0.0.0.0
+  #
+  # Port number for the server to listen on.
+  # Examples: 80, 8080, etc.
+  #
+  port: 80
+  #
+  # The WebServerFault struct is designed to dictate how and when a simulated web server 
+  # should fail. This can range from the web server stopping its listening activity and 
+  # terminating all connections, to subsequently restarting and listening once again.
+  #
+  fault:
+    #
+    # Specifies the probability of server failure. 0 means no failure and 100
+    # ensures constant failure.
+    # Percentage examples: "21.5", "60 to 90", or "10, 30, 50, 70, 90"
+    #
+    percentage: 50
+    #
+    # Duration each decision (to stay failed or to serve) should persist.
+    # Ideally more than a second, but flexible.
+    # Duration examples: "1s", "500ms to 2s", or "1s, 2s500ms, 4s, 1m"
+    #
+    interval: 1s
+    #
+    # Total duration of the web server fault simulation. If set, Duration/Interval
+    # determines the number of cycles.
+    # Duration examples: "1s", "500ms to 2s", or "1s, 2s500ms, 4s, 1m"
+    #
+    # duration: 10m
+    #
+    # List of plan names to sidestep repeated plan declarations. Overrides percentage,
+    # interval, and duration fields.
+    # When more than one plan is referenced, we'll do AND against the all plans states
+    # to determine the final state of the web server.
+    #
+    # planRefs:
+    # - disaster
+  #
+  # List of HTTP routes for the server with individual fault specifications and response types.
+  # Default routes: "/", "/livez", "/readyz", "/healthz".
+  #
+  routes:
+  -
+    #
+    # Specifies the route path.
+    #
+    path: "/livez"
+    #
+    # The RouteContent struct dictates the type of content that a specific HTTP route
+    # will provide in its response. This structure can return either static content,
+    # provide information about the server and its environment, or both.
+    #
+    content:
+      #
+      # Describes the content returned by the route, either static content or 
+      # a whoami-style response.
+      #
+      static: "Hello World!"
+      #
+      # When set to true, the route returns a "whoami" response detailing info
+      # about the application, environment, and incoming request.
+      #
+      # whoami: true
+      #
+      # If set to true and whoami is also true, the "whoami" response will include server-specific
+      # information, which might be sensitive or undesired in some settings.
+      #
+      # server_info: false
+    #
+    # RouteFault dictates potential failure conditions for a given route. It can determine
+    # how often and in what manner a route fails to respond accurately to incoming requests.
+    #
+    fault:
+      #
+      # Chance of the route failing, with 0 meaning no failure and 100 being constant failure.
+      # Percentage examples: "21.5", "60 to 90", or "10, 30, 50, 70, 90"
+      #
+      percentage: 60
+      #
+      # The time duration for each decision to fail or succeed should last.
+      # Duration examples: "1s", "500ms to 2s", or "1s, 2s500ms, 4s, 1m"
+      #
+      interval: 500ms
+      #
+      # Total duration for which the fault settings apply to the route.
+      # Duration examples: "1s", "500ms to 2s", or "1s, 2s500ms, 4s, 1m"
+      #
+      # duration: 5m
+      #
+      # Adds a response delay regardless of the route's state (successful or failing).
+      # Duration examples: "1s", "500ms to 2s", or "1s, 2s500ms, 4s, 1m"
+      #
+      responseDelay: 1s
+      #
+      # If the route is failing, it will return server side errors (5xx) as response
+      # status code.
+      #
+      serverErrors: true
+      #
+      # If the route is failing, it will return client side errors (4xx) as response
+      # status code.
+      #
+      # clientErrors: true
+
+
+#
+# The Plan struct provides configuration options for defining similar failure simulation plans.
+# These plans can be referenced by various modules to induce specific conditions.
+#
+plans:
+- 
+  #
+  # Unique name for the plan, used as a reference elsewhere.
+  #
+  name: heavy-computing
+  #
+  # Determines the percentage of failure. Acts as a chance of failing or can be used
+  # as a graph of bars.
+  # Percentage examples: "21.5", "60 to 90", or "10, 30, 50, 70, 90"
+  #
+  percentage: 50
+  #
+  # Specifies the digital storage size. Primarily used by the memory leak module.
+  # Size examples: "50Mi", "100 to 20K", or "10Mi, 100Mi, 1Gi"
+  #
+  size: 100Mi to 500Mi
+  #
+  # Duration of each plan cycle. Values above one second are recommended.
+  # Duration examples: "1s", "500ms to 2s", or "1s, 2s500ms, 4s, 1m"
+  #
+  interval: 1s
+  #
+  # Duration of the entire plan. Can be empty for continuous operation.
+  # Duration examples: "1s", "500ms to 2s", or "1s, 2s500ms, 4s, 1m"
+  #
+  # duration: 10m
+  #
+  # List of detailed steps of the plan to define more complex steps. Runs in serial order.
+  # When you specify subPlans, we'll ignore the plan-level specification including percentage,
+  # size, interval, and duration.
+  #
+  # subPlans:
+  # - 
+    #
+    # Determines the percentage of failure. Acts as a chance of failing or 
+    # can be used as a graph of bars.
+    # Percentage examples: "21.5", "60 to 90", or "10, 30, 50, 70, 90"
+    #
+    # percentage: "20"
+    #
+    # Specifies the digital storage size. Primarily used by the memory leak module.
+    # Size examples: "50Mi", "100 to 20K", or "10Mi, 100Mi, 1Gi"
+    # 
+    # size: "100Mi to 200Mi"
+    #
+    # Duration of each sub-plan cycle. Values above one second are recommended.
+    # Duration examples: "1s", "500ms to 2s", or "1s, 2s500ms, 4s, 1m"
+    #
+    # interval: 500ms
+    # 
+    # Duration of the sub-plan. Leaving the last sub-plan's duration empty will
+    # make it run indefinitely. It can be a good idea to left the last sub-plan's
+    # duration empty.
+    # Duration examples: "1s", "500ms to 2s", or "1s, 2s500ms, 4s, 1m"
+    #
+    # duration: 10s
+  # -  
+    # percentage: "20, 30, 40"
+    # size: "200Mi, 300Mi, 400Mi"
+    # interval: 1s
+    # duration: 10s
+  # - 
+    # percentage: "80 to 100"
+    # size: "800Mi"
+    # interval: 2s
+    # 
+    # The last step doesn't have any duration which directs it to
+    # last forever.
+    # 
+    # duration: 10s
+
+
+#
+# The CpuLoader struct is tailored to simulate CPU load, specifying 
+# the degree of load as a percentage, the interval of load cycles, and
+# the overall duration of the loading.
+#
+cpuLoad:
+  #
+  # Define the percentage of CPU load.
+  # Percentage examples: "21.5", "60 to 90", or "10, 30, 50, 70, 90"
+  #
+  percentage: 60 to 90
+  #
+  # Define the duration of each load cycle. 
+  # Duration examples: "1s", "500ms to 2s", or "1s, 2s500ms, 4s, 1m"
+  #
+  interval: 5s
+  #
+  # Total duration of the entire CPU load module. Leave the durration empty to make 
+  # the load module last forever.
+  # Duration examples: "1s", "500ms to 2s", or "1s, 2s500ms, 4s, 1m"
+  # 
+  # durration: 10m
+  #
+  # You can also specify reference to a plan. It will be used instead of the
+  # fields above.
+  #
+  # planRefs:
+  # - heavy-computing
+
+#
+# The MemoryLeaker struct is designed to configure the simulation of memory leaks,
+# specifying the size of memory consumption, the interval of leaks, and the overall duration.
+#
+memoryLeak:
+  #
+  # Define the size of the memory leak.
+  # Size examples: "50Mi", "100 to 20K", or "10Mi, 100Mi, 1Gi"
+  #
+  size: 100Mi to 1Gi
+  #
+  # Define the duration of each leak cycle.
+  # Duration examples: "1s", "500ms to 2s", or "1s, 2s500ms, 4s, 1m"
+  #
+  interval: 5s
+  #
+  # Total duration of the entire memory leak module. Leave the durration empty to make
+  # the memory leaking last forever.
+  # Duration examples: "1s", "500ms to 2s", or "1s, 2s500ms, 4s, 1m"
+  #
+  # durration: 10m
+  #
+  # You can also specify reference to a plan. It will be used instead of the
+  # fields above.
+  #
+  # planRefs:
+  # - heavy-computing
+```
+
 ## Objects
 
 ### Plan
@@ -74,14 +347,6 @@ The `Plan` struct provides configuration options for defining similar failure si
 | `name` | Unique name for the plan, used as a reference elsewhere. | string | \- | `disaster`, `unstable` |
 | `subPlans` | List of detailed steps of the plan to define more complex steps. Runs in serial order. | Array of [SubPlan](#subplan) | \- | See [SubPlan](#subplan) |
 
-```yaml
-plans:
-- name: unstable
-  percentage: "50"
-  size: "50Mi to 500Mi"
-  interval: 1s
-```
-
 ### SubPlan
 
 The `SubPlan` struct provides further granularity in defining failure simulations within a primary `Plan`.
@@ -93,22 +358,6 @@ The `SubPlan` struct provides further granularity in defining failure simulation
 | `interval` | Duration of each sub-plan cycle. Values above one second are recommended. | [FluentDuration](#fluentduration) | `1s` (One second) | `1s`, `500ms to 2s` `1s, 2s500ms, 4s, 1m` |
 | `duration` | Duration of the sub-plan. Leaving the last sub-plan's duration empty will make it run indefinitely. | [FluentDuration](#fluentduration) | Endless (i.e., not set) | `1s`, `500ms to 2s` `1s, 2s500ms, 4s, 1m` |
 
-```yaml
-plans:
-- name: unstable
-  subPlans:
-  - percentage: "20"
-    size: "100Mi to 200Mi"
-    interval: 500ms
-    duration: 10s
-  - percentage: "20, 30, 40"
-    size: "200Mi, 300Mi, 400Mi"
-    interval: 1s
-    duration: 10s
-  - percentage: "80 to 100"
-    size: "800Mi"
-    interval: 2s
-```
 
 ### Process
 
@@ -119,12 +368,6 @@ The `Process` struct offers options for controlling the initial behavior of a pr
 | `delay` | Specifies the initial startup delay for the process. | [FluentDuration](#fluentduration) | \- | `1s`, `500ms to 2s` `1s, 2s500ms, 4s, 1m` |
 | `exit` | Configures the conditions for a simulated sudden process termination. | [ProcessExit](#processexit) | \- | See [ProcessExit](#processexit) |
 
-```yaml
-process:
-  delay: "5s to 10s"
-  exit:
-    # exit specifications
-```
 
 ### ProcessExit
 
@@ -135,13 +378,6 @@ The `ProcessExit` struct defines the circumstances and manner of a process's sud
 | `after` | Duration after which the process will be terminated. | [FluentDuration](#fluentduration) | \- | `1s`, `500ms to 2s` `1s, 2s500ms, 4s, 1m` |
 | `code` | The exit code of the process once the specified time is met. | integer | \- | `20`, `1` |
 
-
-```yaml
-process:
-  exit:
-    after: "5s, 10s, 20s"
-    code: 20
-```
 
 ### MemoryLeaker
 
