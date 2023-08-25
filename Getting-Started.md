@@ -46,7 +46,7 @@ docker run evryn/kermoo start -f - <<EOL
 EOL
 ```
 
-More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
+More configurations? Check [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
 ## 🐋 Docker Compose
 Orchestrate Kermoo with Docker Compose is simple as:
@@ -62,7 +62,7 @@ Then run:
 docker compose up # or docker-compose for older versions
 ```
 
-More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
+More configurations? Check [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
 ## 🌊 Docker Swarm
 Orchestrate Kermoo Swarm with Docker Compose is simple as:
@@ -85,7 +85,7 @@ docker stack deploy -c stack.yaml kermoo-stack
 
 > Note: When you change the configuration, you need to redeploy the stack. It won't take the changes automatically.
 
-More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
+More configurations? Check [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
 ## ☸️ Kubernetes: Kustomization
 Orchestrate Kubernetes is simple as:
@@ -102,12 +102,12 @@ kubectl apply -k .
 
 > Note: When you change the configuration, you need to redeploy the deployment since a config update doesn't trigger a redeployment.
 
-More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
+More configurations? Check [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
 ## ☸️ Kubernetes: Helm Chart
 Deploy Kermoo in your Kubernetes cluster with Helm. (TODO: Details to be added.)
 
-More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
+More configurations? Check [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
 
 ## 💽 Binary
@@ -127,12 +127,4 @@ kermoo start -f - <<EOL
 EOL
 ```
 
-More configurations? Check [Advanced Configuration](LINK_HERE) and [Configuration Examples](LINK_HERE).
-
-## Next Steps 🚀
-All set up? Dive deeper with Kermoo:
-- [Advanced Configurations](LINK_HERE)
-- [Troubleshooting Guide](LINK_HERE)
-- [Community Contributions](LINK_HERE)
-
-Happy exploring, and may your systems run smoothly with Kermoo! 🚀
+More configurations? Check [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
