@@ -1,4 +1,4 @@
-- [Home](Home)
+- [Introduction](Home)
 - [Getting Started](Getting-Started)
 - [Config Examples](Config-Examples)
 - [Config Reference](Config-Reference)
