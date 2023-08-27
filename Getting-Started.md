@@ -1,27 +1,26 @@
 # Getting Started with Kermoo
 
-Hello there! 🌟 Ready to explore Kermoo? This guide will help you get started smoothly and efficiently.
+Hello there! 🌟 Ready to explore Kermoo? This guide will ensure you embark on your journey smoothly.
 
 ## 🛠️ Prerequisites
-Before diving in, ensure you've checked off these essentials:
-- A compatible environment or cluster (e.g., local machine, VM, Kubernetes)
-- Familiarity with YAML configurations 📜
-- 🍿 Snacks (because, why not?)
+Ensure you're equipped with the following before diving in:
+- A compatible environment or cluster (e.g., local machine, VM, Kubernetes).
+- Familiarity with YAML configurations 📜.
+- 🍿 Optional: Snacks for a delightful setup experience!
 
 ## 🧭 Quick Setup
-1. **Choose Your Installation**: Whether you're a Docker fan, like the flexibility of Docker Compose or Docker Swarm, use Kubernetes, lean towards Helm Chart, or prefer a binary – we've got you covered.
-2. **Launch Kermoo**: Start it with your chosen configuration.
+1. **Choose Your Installation Method**: Be it Docker, Docker Compose, Docker Swarm, Kubernetes, Helm Chart, or binary – we've got you covered.
+2. **Launch Kermoo** with your chosen configuration.
 
-Configuring Kermoo is straightforward:
-- Default configuration path: `~/.kermoo/config.yaml`:
+**Default configuration path**: `~/.kermoo/config.yaml`
 ```bash
 kermoo start
 ```
-- Specify a different configuration path:
+**Specify a different configuration path**:
 ```bash
 kermoo start -f /path/to/config.yaml
 ```
-- Input configuration via [stdin](https://en.wikipedia.org/wiki/Standard_streams#Standard_input_(stdin)) (using `cat`, `echo`, etc.):
+**Input configuration via [stdin](https://en.wikipedia.org/wiki/Standard_streams#Standard_input_(stdin))** (using `cat`, `echo`, etc.):
 ```bash
 kermoo start -f - <<EOL
   # Your YAML/JSON here
@@ -29,9 +28,9 @@ EOL
 ```
 
 ## 🐋 Docker
-Grab our official images from [DockerHub](https://hub.docker.com/r/evryn/kermoo), [GitHub Packages](https://github.com/evryn/kermoo/pkgs/container/kermoo), or [RedHat Quay.io](https://quay.io/repository/evryn/kermoo).
+Fetch our official images from [DockerHub](https://hub.docker.com/r/evryn/kermoo), [GitHub Packages](https://github.com/evryn/kermoo/pkgs/container/kermoo), or [RedHat Quay.io](https://quay.io/repository/evryn/kermoo).
 
-Pull the image:
+To pull the image:
 ```bash
 docker pull evryn/kermoo
 ```
@@ -46,72 +45,92 @@ docker run evryn/kermoo start -f - <<EOL
 EOL
 ```
 
-More configurations? Check [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
+For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
 ## 🐋 Docker Compose
-Orchestrate Kermoo with Docker Compose is simple as:
+Setting up Kermoo with Docker Compose is a breeze:
 
-Get sample definition files from [docs/examples/docker-compose](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-compose) or clone and get there:
+Fetch sample definition files from [docs/examples/docker-compose](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-compose) or clone the repository:
 ```bash
 git clone https://github.com/evryn/kermoo
 cd kermoo/docs/examples/docker-compose
 ```
 
-Then run:
+Then, to run:
 ```bash
 docker compose up # or docker-compose for older versions
 ```
 
-More configurations? Check [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
+For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
 ## 🌊 Docker Swarm
-Orchestrate Kermoo Swarm with Docker Compose is simple as:
+Orchestrating Kermoo with Docker Swarm is straightforward:
 
-Get sample definition files from [docs/examples/docker-swarm](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-swarm) or clone and get there:
+Obtain sample definition files from [docs/examples/docker-swarm](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-swarm) or clone the repository:
 ```bash
 git clone https://github.com/evryn/kermoo
 cd kermoo/docs/examples/docker-swarm
 ```
 
-Add a new Docker configuration from the file above:
+Add a new Docker configuration:
 ```bash
 docker config create kermoo-config ./config.yaml
 ```
 
-Then deploy the stack:
+Deploy the stack:
 ```bash
 docker stack deploy -c stack.yaml kermoo-stack
 ```
 
-> Note: When you change the configuration, you need to redeploy the stack. It won't take the changes automatically.
+> Note: Updating the configuration requires a stack redeployment for changes to take effect.
 
-More configurations? Check [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
+For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
 ## ☸️ Kubernetes: Kustomization
-Orchestrate Kubernetes is simple as:
+Deploying on Kubernetes is hassle-free:
 
-Get sample definition files from [docs/examples/kubernetes-manifests](https://github.com/evryn/kermoo/tree/main/docs/examples/kubernetes-manifests) or clone and get there:
+Access sample definition files from [docs/examples/kubernetes-manifests](https://github.com/evryn/kermoo/tree/main/docs/examples/kubernetes-manifests) or clone the repository:
 ```bash
 git clone https://github.com/evryn/kermoo
 cd kermoo/docs/examples/kubernetes-manifests
 ```
-Apply the manifests using Kustomization plugin:
+Apply the manifests using the Kustomization plugin:
 ```bash
 kubectl apply -k .
 ```
 
-> Note: When you change the configuration, you need to redeploy the deployment since a config update doesn't trigger a redeployment.
+> Note: Configuration changes necessitate a redeployment since updates don't automatically trigger one.
 
-More configurations? Check [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
+For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
 ## ☸️ Kubernetes: Helm Chart
-Deploy Kermoo in your Kubernetes cluster with Helm. (TODO: Details to be added.)
+Deploy Kermoo on your Kubernetes cluster using Helm.
 
-More configurations? Check [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
+Simply add our self-hosted repository:
+```bash
+helm repo add kermoo https://evryn.github.io/kermoo
+```
 
+Then see the available chart options (`configuration` and `services` are probably the two you like to change):
+```bash
+helm show values kermoo/kermoo-chart
+```
+
+And install it - don't forget to add your changed values if needed:
+```bash
+helm install kermoo-1 kermoo/kermoo-chart
+```
+
+Wanna delete it?
+```bash
+helm uninstall kermoo-1
+```
+
+For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
 ## 💽 Binary
-Grab a binary suitable for your OS from our [Releases](https://github.com/evryn/kermoo/releases). Here's a quick guide for Debian/Ubuntu and version 1.0.0-beta of the app:
+Download a binary tailored for your OS from our [Releases](https://github.com/evryn/kermoo/releases). Below is a guide for Debian/Ubuntu using version 1.0.0-beta:
+
 ```bash
 wget https://github.com/evryn/kermoo/releases/download/v1.0.0-beta/kermoo_1.0.0-beta_linux_amd64.tar.gz
 tar -xvf kermoo_1.0.0-beta_linux_amd64.tar.gz
@@ -119,7 +138,7 @@ mv ./kermoo /usr/bin/kermoo
 chmod +x /usr/bin/kermoo
 ```
 
-To run:
+To start:
 ```bash
 kermoo start -f - <<EOL
   process:
@@ -129,4 +148,4 @@ kermoo start -f - <<EOL
 EOL
 ```
 
-More configurations? Check [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
+For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
