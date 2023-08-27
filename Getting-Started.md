@@ -111,9 +111,11 @@ More configurations? Check [Config Examples](https://github.com/evryn/kermoo/wik
 
 
 ## 💽 Binary
-Grab a binary suitable for your OS from our [Releases](https://github.com/evryn/kermoo/releases). Here's a quick guide for Debian/Ubuntu:
+Grab a binary suitable for your OS from our [Releases](https://github.com/evryn/kermoo/releases). Here's a quick guide for Debian/Ubuntu and version 1.0.0-beta of the app:
 ```bash
-wget [URL TO BINARY] -O /usr/bin/kermoo 
+wget https://github.com/evryn/kermoo/releases/download/v1.0.0-beta/kermoo_1.0.0-beta_linux_amd64.tar.gz
+tar -xvf kermoo_1.0.0-beta_linux_amd64.tar.gz
+mv ./kermoo /usr/bin/kermoo 
 chmod +x /usr/bin/kermoo
 ```
 
