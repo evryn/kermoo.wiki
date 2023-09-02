@@ -37,12 +37,12 @@ docker pull evryn/kermoo
 
 Run with a basic configuration:
 ```bash
-docker run evryn/kermoo start -f - <<EOL
-  process:
-    exit:
-      after: 2s
-      code: 5
-EOL
+docker run evryn/kermoo start "
+process:
+  exit:
+    after: 2s
+    code: 5
+"
 ```
 
 For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
@@ -66,7 +66,9 @@ For additional configurations, refer to [Config Examples](https://github.com/evr
 ## 🌊 Docker Swarm
 Orchestrating Kermoo with Docker Swarm is straightforward:
 
-Obtain sample definition files from [docs/examples/docker-swarm](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-swarm) or clone the repository:
+Obtain sample definition files from either [docs/examples/docker-swarm/config-based](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-swarm/config-based), [docs/examples/docker-swarm/inline](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-swarm/inline), or clone the repository.
+
+For config-based one, run:
 ```bash
 git clone https://github.com/evryn/kermoo
 cd kermoo/docs/examples/docker-swarm
@@ -83,6 +85,21 @@ docker stack deploy -c stack.yaml kermoo-stack
 ```
 
 > Note: Updating the configuration requires a stack redeployment for changes to take effect.
+
+For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
+
+## ☸️ Kubernetes: Kubectl
+Wanna have the simplest deployment instructions on Kubernetes? then simply run:
+```bash
+kubectl run --image=evryn/kermoo --port=80 kermoo-5 -- start -f "
+process:
+  exit:
+    after: 10s
+    code: 5
+"
+```
+
+You may add `--dry-run=client -o yaml` to `kubectl run` to get the YAML output of the Pod manifest.
 
 For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
@@ -129,23 +146,23 @@ helm uninstall kermoo-1
 For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
 ## 💽 Binary
-Download a binary tailored for your OS from our [Releases](https://github.com/evryn/kermoo/releases). Below is a guide for Debian/Ubuntu using version 1.0.0-beta:
+Download a binary tailored for your OS from our [Releases](https://github.com/evryn/kermoo/releases). Below is a guide for Debian/Ubuntu using version 1.2.0:
 
 ```bash
-wget https://github.com/evryn/kermoo/releases/download/v1.0.0-beta/kermoo_1.0.0-beta_linux_amd64.tar.gz
-tar -xvf kermoo_1.0.0-beta_linux_amd64.tar.gz
+wget https://github.com/evryn/kermoo/releases/download/v1.2.0/kermoo_1.2.0_linux_amd64.tar.gz
+tar -xvf kermoo_1.2.0_linux_amd64.tar.gz
 mv ./kermoo /usr/bin/kermoo 
 chmod +x /usr/bin/kermoo
 ```
 
 To start:
 ```bash
-kermoo start -f - <<EOL
+kermoo start "
   process:
     exit:
       after: 2s
       code: 5
-EOL
+"
 ```
 
 For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
