@@ -57,6 +57,64 @@ For any reason, want to use environment variables? Put your multi-line config in
 kermoo start
 ```
 
+## <img src="https://kubernetes.io/images/kubernetes-192x192.png" height="40" width="40"/> Kubernetes: Kubectl
+Wanna have the simplest deployment instructions on Kubernetes? Then run:
+```bash
+kubectl run --image=evryn/kermoo --port=80 kermoo-5 -- start "
+process:
+  exit:
+    after: 10s
+    code: 5
+"
+```
+
+You may add `--dry-run=client -o yaml` to `kubectl run` to get the YAML output of the Pod manifest.
+
+For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
+
+## <img src="https://kubernetes.io/images/kubernetes-192x192.png" height="40" width="40"/> Kubernetes: Kustomization
+Deploying on Kubernetes is hassle-free:
+
+Access sample definition files from [kubernetes/kustomization](https://github.com/evryn/kermoo/tree/main/docs/examples/kubernetes/kustomization) or clone the repository:
+```bash
+git clone https://github.com/evryn/kermoo
+cd kermoo/docs/examples/kubernetes/kustomization
+```
+Apply the manifests using the Kustomization plugin:
+```bash
+kubectl apply -k .
+```
+
+> Note: Configuration changes necessitate a redeployment since updates don't automatically trigger one.
+
+For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
+
+## <img src="https://helm.sh/img/apple-touch-icon-precomposed.png" height="45" width="45"/> Kubernetes: Helm Chart
+Deploy Kermoo on your Kubernetes cluster using Helm.
+
+Simply add our self-hosted repository:
+```bash
+helm repo add kermoo https://evryn.github.io/kermoo
+```
+
+Then see the available chart options (`configuration` and `services` are probably the two you like to change):
+```bash
+helm show values kermoo/kermoo-chart
+```
+
+And install it - don't forget to add your changed values if needed:
+```bash
+helm install kermoo-1 kermoo/kermoo-chart
+```
+
+Wanna delete it?
+```bash
+helm uninstall kermoo-1
+```
+
+For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
+
+
 ## <img src="https://www.docker.com/wp-content/uploads/2023/04/cropped-Docker-favicon-180x180.png" height="40" width="40"/> Docker
 Fetch our official images from [DockerHub](https://hub.docker.com/r/evryn/kermoo), [GitHub Packages](https://github.com/evryn/kermoo/pkgs/container/kermoo), or [RedHat Quay.io](https://quay.io/repository/evryn/kermoo).
 
@@ -118,62 +176,6 @@ docker stack deploy -c stack.yaml kermoo-stack
 
 For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
-## <img src="https://kubernetes.io/images/kubernetes-192x192.png" height="40" width="40"/> Kubernetes: Kubectl
-Wanna have the simplest deployment instructions on Kubernetes? Then run:
-```bash
-kubectl run --image=evryn/kermoo --port=80 kermoo-5 -- start "
-process:
-  exit:
-    after: 10s
-    code: 5
-"
-```
-
-You may add `--dry-run=client -o yaml` to `kubectl run` to get the YAML output of the Pod manifest.
-
-For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
-
-## <img src="https://kubernetes.io/images/kubernetes-192x192.png" height="40" width="40"/> Kubernetes: Kustomization
-Deploying on Kubernetes is hassle-free:
-
-Access sample definition files from [kubernetes/kustomization](https://github.com/evryn/kermoo/tree/main/docs/examples/kubernetes/kustomization) or clone the repository:
-```bash
-git clone https://github.com/evryn/kermoo
-cd kermoo/docs/examples/kubernetes/kustomization
-```
-Apply the manifests using the Kustomization plugin:
-```bash
-kubectl apply -k .
-```
-
-> Note: Configuration changes necessitate a redeployment since updates don't automatically trigger one.
-
-For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
-
-## <img src="https://helm.sh/img/apple-touch-icon-precomposed.png" height="45" width="45"/> Kubernetes: Helm Chart
-Deploy Kermoo on your Kubernetes cluster using Helm.
-
-Simply add our self-hosted repository:
-```bash
-helm repo add kermoo https://evryn.github.io/kermoo
-```
-
-Then see the available chart options (`configuration` and `services` are probably the two you like to change):
-```bash
-helm show values kermoo/kermoo-chart
-```
-
-And install it - don't forget to add your changed values if needed:
-```bash
-helm install kermoo-1 kermoo/kermoo-chart
-```
-
-Wanna delete it?
-```bash
-helm uninstall kermoo-1
-```
-
-For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
 ## 💽 Binary
 Download a binary tailored for your OS from our [Releases](https://github.com/evryn/kermoo/releases). Below is a guide for Debian/Ubuntu using version 1.2.0:
