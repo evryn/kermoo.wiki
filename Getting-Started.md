@@ -10,21 +10,51 @@ Ensure you're equipped with the following before diving in:
 
 ## 🧭 Quick Setup
 1. **Choose Your Installation Method**: Be it Docker, Docker Compose, Docker Swarm, Kubernetes, Helm Chart, or binary – we've got you covered.
-2. **Launch Kermoo** with your chosen configuration.
+2. **Launch Kermoo** with your chosen configuration - by your desired way!
 
-**Default configuration path**: `~/.kermoo/config.yaml`
+**Default Config Path**:
+
+Put your config in one of these locations (`~` means your home directory):
+- `~/.kermoo/config.[yaml|yml|json]`
+- `~/.config/kermoo/config.[yaml|yml|json]`
+
 ```bash
 kermoo start
 ```
-**Specify a different configuration path**:
+
+**Config File Path**:
+
+Using a path different than the default ones above? Pass the path!
 ```bash
-kermoo start -f /path/to/config.yaml
+kermoo start /path/to/config.yaml
 ```
-**Input configuration via [stdin](https://en.wikipedia.org/wiki/Standard_streams#Standard_input_(stdin))** (using `cat`, `echo`, etc.):
+
+**Direct Feed:**
+
+Don't wanna deal with files? Pass the raw config content!
 ```bash
-kermoo start -f - <<EOL
+kermoo start "
+  # Your YAML/JSON here
+"
+```
+
+**Standard Input ([stdin](https://en.wikipedia.org/wiki/Standard_streams#Standard_input_(stdin))):**
+
+Using other utilities such as `cat`, `echo`, etc.? Pipe your command and specify that little `-` character! Some examples:
+```bash
+kermoo start - <<EOL
   # Your YAML/JSON here
 EOL
+
+# curl https://raw.githubusercontent.com/evryn/kermoo/main/docs/examples/docker-compose/file-based/config.yaml | kermoo start -
+# cat config.yaml | kermoo start -
+```
+
+**Environment Variable**:
+
+For any reason, want to use environment variables? Put your multi-line config in `KERMOO_CONFIG` variable!
+```bash
+kermoo start
 ```
 
 ## 🐋 Docker
@@ -50,10 +80,10 @@ For additional configurations, refer to [Config Examples](https://github.com/evr
 ## 🐋 Docker Compose
 Setting up Kermoo with Docker Compose is a breeze:
 
-Fetch sample definition files from [docs/examples/docker-compose](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-compose) or clone the repository:
+Fetch sample definition files from [docker-compose/file-based](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-compose/file-based), [docker-compose/inline](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-compose/inline), or clone the repository:
 ```bash
 git clone https://github.com/evryn/kermoo
-cd kermoo/docs/examples/docker-compose
+cd kermoo/docs/examples/docker-compose/inline
 ```
 
 Then, to run:
@@ -66,12 +96,12 @@ For additional configurations, refer to [Config Examples](https://github.com/evr
 ## 🌊 Docker Swarm
 Orchestrating Kermoo with Docker Swarm is straightforward:
 
-Obtain sample definition files from either [docs/examples/docker-swarm/config-based](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-swarm/config-based), [docs/examples/docker-swarm/inline](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-swarm/inline), or clone the repository.
+Obtain sample definition files from either [docker-swarm/config-based](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-swarm/config-based), [docker-swarm/inline](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-swarm/inline), or clone the repository.
 
 For config-based one, run:
 ```bash
 git clone https://github.com/evryn/kermoo
-cd kermoo/docs/examples/docker-swarm
+cd kermoo/docs/examples/docker-swarm/config-based
 ```
 
 Add a new Docker configuration:
@@ -106,10 +136,10 @@ For additional configurations, refer to [Config Examples](https://github.com/evr
 ## ☸️ Kubernetes: Kustomization
 Deploying on Kubernetes is hassle-free:
 
-Access sample definition files from [docs/examples/kubernetes-manifests](https://github.com/evryn/kermoo/tree/main/docs/examples/kubernetes-manifests) or clone the repository:
+Access sample definition files from [kubernetes/kustomization](https://github.com/evryn/kermoo/tree/main/docs/examples/kubernetes/kustomization) or clone the repository:
 ```bash
 git clone https://github.com/evryn/kermoo
-cd kermoo/docs/examples/kubernetes-manifests
+cd kermoo/docs/examples/kubernetes/kustomization
 ```
 Apply the manifests using the Kustomization plugin:
 ```bash
@@ -166,3 +196,8 @@ kermoo start "
 ```
 
 For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
+
+## Debugging
+Kermoo is not working as intended? Use the debugging mode to let it scream more verbosely in the logs. You can specify a log level like `debug` (good for debugging dubiously!), `info` (default), `warning`, `error`, `fatal` by:
+- Specifying `-v LEVEL` flag.
+- Setting `KERMOO_VERBOSITY` environment variable.
