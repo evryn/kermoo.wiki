@@ -119,9 +119,9 @@ docker stack deploy -c stack.yaml kermoo-stack
 For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
 ## ☸️ Kubernetes: Kubectl
-Wanna have the simplest deployment instructions on Kubernetes? then simply run:
+Wanna have the simplest deployment instructions on Kubernetes? Then run:
 ```bash
-kubectl run --image=evryn/kermoo --port=80 kermoo-5 -- start -f "
+kubectl run --image=evryn/kermoo --port=80 kermoo-5 -- start "
 process:
   exit:
     after: 10s
