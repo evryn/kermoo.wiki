@@ -57,7 +57,7 @@ For any reason, want to use environment variables? Put your multi-line config in
 kermoo start
 ```
 
-## 🐋 Docker
+## <img src="https://www.docker.com/wp-content/uploads/2023/04/cropped-Docker-favicon-180x180.png" height="40" width="40"/> Docker
 Fetch our official images from [DockerHub](https://hub.docker.com/r/evryn/kermoo), [GitHub Packages](https://github.com/evryn/kermoo/pkgs/container/kermoo), or [RedHat Quay.io](https://quay.io/repository/evryn/kermoo).
 
 To pull the image:
@@ -77,7 +77,7 @@ process:
 
 For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
-## 🐋 Docker Compose
+## <img src="https://www.docker.com/wp-content/uploads/2023/04/cropped-Docker-favicon-180x180.png" height="40" width="40"/> Docker Compose
 Setting up Kermoo with Docker Compose is a breeze:
 
 Fetch sample definition files from [docker-compose/file-based](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-compose/file-based), [docker-compose/inline](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-compose/inline), or clone the repository:
@@ -93,7 +93,7 @@ docker compose up # or docker-compose for older versions
 
 For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
-## 🌊 Docker Swarm
+## <img src="https://www.docker.com/wp-content/uploads/2023/04/cropped-Docker-favicon-180x180.png" height="40" width="40"/> Docker Swarm
 Orchestrating Kermoo with Docker Swarm is straightforward:
 
 Obtain sample definition files from either [docker-swarm/config-based](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-swarm/config-based), [docker-swarm/inline](https://github.com/evryn/kermoo/tree/main/docs/examples/docker-swarm/inline), or clone the repository.
@@ -118,7 +118,7 @@ docker stack deploy -c stack.yaml kermoo-stack
 
 For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
-## ☸️ Kubernetes: Kubectl
+## <img src="https://kubernetes.io/images/kubernetes-192x192.png" height="40" width="40"/> Kubernetes: Kubectl
 Wanna have the simplest deployment instructions on Kubernetes? Then run:
 ```bash
 kubectl run --image=evryn/kermoo --port=80 kermoo-5 -- start "
@@ -133,7 +133,7 @@ You may add `--dry-run=client -o yaml` to `kubectl run` to get the YAML output o
 
 For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
-## ☸️ Kubernetes: Kustomization
+## <img src="https://kubernetes.io/images/kubernetes-192x192.png" height="40" width="40"/> Kubernetes: Kustomization
 Deploying on Kubernetes is hassle-free:
 
 Access sample definition files from [kubernetes/kustomization](https://github.com/evryn/kermoo/tree/main/docs/examples/kubernetes/kustomization) or clone the repository:
@@ -150,7 +150,7 @@ kubectl apply -k .
 
 For additional configurations, refer to [Config Examples](https://github.com/evryn/kermoo/wiki/Config-Examples) and [Config Reference](https://github.com/evryn/kermoo/wiki/Config-Reference).
 
-## ☸️ Kubernetes: Helm Chart
+## <img src="https://helm.sh/img/apple-touch-icon-precomposed.png" height="45" width="45"/> Kubernetes: Helm Chart
 Deploy Kermoo on your Kubernetes cluster using Helm.
 
 Simply add our self-hosted repository:
