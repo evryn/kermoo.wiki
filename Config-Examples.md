@@ -64,7 +64,7 @@ webServers:
     content:
       whoami: true
       serverInfo: true
-    failure:
+    fault:
       percentage: 40 to 60
       interval: 1s
       responseDelay: 1s
@@ -87,14 +87,14 @@ webServers:
     content:
       whoami: true
       serverInfo: true
-    failure:
+    fault:
       planRefs:
       - disaster
   - path: /readyz
     content:
       whoami: true
       serverInfo: true
-    failure:
+    fault:
       planRefs:
       - disaster
       - unready
@@ -161,14 +161,14 @@ webServers:
     content:
       whoami: true
       serverInfo: true
-    failure:
+    fault:
       planRefs:
       - disaster
   - path: /readyz
     content:
       whoami: true
       serverInfo: true
-    failure:
+    fault:
       planRefs:
       - disaster
       - unready
