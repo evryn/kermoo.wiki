@@ -1,4 +1,4 @@
-#### **[🪱 Introduction](Home)**:
+#### **[🪱 Introduction](Home)**
 Dive into Kermoo's mischievous world!
 
 #### **[🧭 Getting Started](Getting-Started)**
